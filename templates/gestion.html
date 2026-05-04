@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="gestion-hero">
+    <div class="gestion-hero__content">
+        <h1>Informes de Gestión</h1>
+        <p>Repositorio documental de la gestión pública municipal. Descargue los informes oficiales.</p>
+    </div>
+</section>
+
+<section class="gestion-downloads">
+    <div class="gestion-container">
+        <p class="gestion-downloads__intro">Acceda a los informes de gestión por año. Aquí encontrará los documentos oficiales de nuestra labor.</p>
+        <div class="gestion-grid">
+            {% if informes %}
+                {% for informe in informes %}
+                    <article class="gestion-card">
+                        <div class="gestion-card__icon"><i class="fas fa-file-pdf"></i></div>
+                        <h2>{{ informe.titulo }}</h2>
+                        <p>
+                            Ejercicio {{ informe.ano }} · PDF
+                            {% if informe.fecha_ejecucion %}
+                                · Fecha de ejecución {{ informe.fecha_ejecucion|date:'d M Y' }}
+                            {% endif %}
+                        </p>
+                        <a href="{% url 'download_informe' informe.ano %}" class="gestion-button">Descargar PDF</a>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <article class="gestion-card">
+                    <div class="gestion-card__icon"><i class="fas fa-file-pdf"></i></div>
+                    <h2>No hay informes disponibles</h2>
+                    <p>Sube un informe desde el panel de administración para que aparezca aquí.</p>
+                </article>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

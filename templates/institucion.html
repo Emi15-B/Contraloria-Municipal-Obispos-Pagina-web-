@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Hero institucional -->
+<section class="institution-hero">
+    <div class="institution-hero__content">
+        <h1>Institución</h1>
+        <p class="institution-hero__subtitle">Conozca a la Contraloría Municipal de Obispos</p>
+    </div>
+</section>
+
+<!-- Contenido principal de la página Institución -->
+<section class="institution-section">
+    <div class="institution-grid">
+        <!-- Columna izquierda: misión y visión -->
+        <article class="institution-copy">
+            <div class="institution-block">
+                <h2>Misión</h2>
+                <p>
+                    La contraloría del Municipio Obispos del Estado Barinas, es un órgano integrante del Sistema Nacional de Control Fiscal con autonomía orgánica, funcional y administrativa, dentro de los términos que establecen las leyes y la ordenanza respectiva. Sus actuaciones tendrán como propósito, prevenir, investigar y sancionar los hechos que atenten contra la ética pública y la moral administrativa; velar por la buena gestión y la legalidad en el uso del patrimonio público, el cumplimiento y la aplicación del principio de legalidad en toda la actividad administrativa del municipio, para ello, ejercerá el control, vigilancia y fiscalización sobre los ingresos, gastos y bienes municipales, así como de las operaciones relativas a los mismos.
+                </p>
+            </div>
+
+            <div class="institution-block">
+                <h2>Visión</h2>
+                <p>
+                    La Contraloría del Municipio Obispos del Estado Barinas, a través de sus actuaciones fiscales y actividades que realiza, pretende ser reconocida, como la institución pública municipal con el más alto desempeño ético y profesional, ganarse la confianza, credibilidad y apoyo de las comunidades organizadas que hacen vida activa dentro del municipio, así como de la población en general, caracterizándose por su efectividad y transparencia en el ejercicio de sus atribuciones, efectividad en la interrelación con las comunidades organizadas, prontitud en las respuestas al colectivo y enfocada siempre en salvaguardar el patrimonio público municipal y a combatir el flagelo de la corrupción.
+                </p>
+            </div>
+        </article>
+
+        <!-- Columna derecha: tarjeta lateral institucional -->
+        <aside class="institution-sidebar">
+            <div class="institution-card">
+                <div class="institution-card__badge">
+                    <span>CMO</span>
+                </div>
+                <h2 class="institution-card__title">Contraloría Municipal de Obispos</h2>
+                <div class="institution-card__details">
+                    <p>República Bolivariana de Venezuela</p>
+                    <p>Municipio Obispos del Estado Barinas</p>
+                    <p class="institution-card__rif">RIF: G-20007187-7</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="institution-history">
+    <div class="institution-history__container">
+        <h2>Reseña Histórica</h2>
+        <article class="institution-history__text">
+            <p>La Contraloría del Municipio Obispos del Estado Barinas, fue creada mediante ordenanza publicada en la Gaceta Municipal Extraordinaria N° 001 del 11 de Octubre del 2005; e inicio sus actividades en Septiembre del año 2006, fecha en que fue designado el Primer Contralor Municipal, nombrado según acuerdo N°97, publicado en Gaceta Municipal N°019 Extraordinaria de fecha 12 de Septiembre del 2006.</p>
+            <p>La Contraloría del Municipio Obispos es un Órgano de Control Fiscal Externo que cumple una función pública con carácter técnico, estando dotada de Autonomía Orgánica, Administrativa y Funcional.</p>
+            <p>De conformidad con la Constitución y la ley, la Contraloría del Municipio Obispos es Organismo Autónomo, que goza de la facultad de formular sus propias políticas y determinar sus planes y programa orientados al cumplimiento de su Misión, autos organizarse administrativamente y financieramente, así como determinar la utilización de los Recursos Humanos, Físicos y Económicos asignados por las normas legales vigentes.</p>
+            <p>El Plan de la Contraloría del Municipio Obispos, se fundamenta en la orientación que se da en el ARTÍCULO 176 de la Constitución de la República Bolivariana de Venezuela y esencialmente en la Ley Orgánica del Poder Público Municipal. Ley Orgánica de la Contraloría General de la Republica, Sistema Nacional de Control Fiscal, Ley Orgánica de Planificación y Ley Orgánica de Planificación Pública y Popular.</p>
+            <p>Actualmente funciona en la Carrera Páez entre calle Piar y Ricaurte de la Casa de la Cultura El Canoero del Caipe del Municipio Obispos.</p>
+        </article>
+
+        <div class="institution-history__contralores">
+            <h3>Contralores del Municipio Obispos desde el año 2006</h3>
+            <ul>
+                <li>Luis Enrique Falcón (12/09/2006 al 29/04/2007)</li>
+                <li>Jhon Fernando Peña (I) (30/04/2007 al 13/12/2007)</li>
+                <li>Brignell Álvarez (09/12/2014 al 14/09/2018)</li>
+                <li>Carlos Cervantes (14/09/2018 al 00-07-2025)</li>
+                <li>Euglem Palacios (00-07-2025) Actual</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="institution-structure">
+    <div class="institution-structure__container">
+        <div class="institution-structure__header">
+            <h2>Estructura Organizativa</h2>
+            <p>Organigrama institucional de la Contraloría Municipal de Obispos. Haga clic en la imagen para ampliarla.</p>
+        </div>
+
+        <div class="institution-structure__grid">
+            <a href="{% static 'img/ESTRUCTURA ORGANIZATIVA CONTRALORA.png' %}" class="institution-structure__card" target="_blank" rel="noopener noreferrer">
+                <img src="{% static 'img/ESTRUCTURA ORGANIZATIVA CONTRALORA.png' %}" alt="Estructura Organizativa Contralora" class="institution-structure__image">
+            </a>
+            <a href="{% static 'img/ESTRUCTURA ORGANIZATIVA GENERAL.jpg' %}" class="institution-structure__card" target="_blank" rel="noopener noreferrer">
+                <img src="{% static 'img/ESTRUCTURA ORGANIZATIVA GENERAL.jpg' %}" alt="Estructura Organizativa General" class="institution-structure__image">
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

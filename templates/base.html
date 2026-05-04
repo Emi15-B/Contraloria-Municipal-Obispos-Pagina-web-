@@ -1,0 +1,95 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contraloría Municipal Obispos</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+<header>
+    <div class="header-left">
+        <img src="{% static 'img/logo.png' %}" alt="Logo de la Institución">
+        <div>
+            <span class="eyebrow">Contraloría Municipal</span>
+            <h1>Obispos</h1>
+        </div>
+    </div>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="{% url 'institucion' %}">Institución</a>
+        <a href="{% url 'gestion' %}">Gestión</a>
+        <a href="{% url 'noticias:noticias' %}">Noticias</a>
+        <a href="{% url 'transparencia' %}">Transparencia</a>
+        <a href="#">Contacto</a>
+    </nav>
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- Footer Institucional -->
+<footer class="footer">
+    <div class="footer-container">
+        <!-- Columna 1: Identidad Institucional -->
+        <div class="footer-column">
+            <div class="footer-identity">
+                <img src="{% static 'img/logo.png' %}" alt="Logo Contraloría Municipal" class="footer-logo">
+                <div>
+                    <h3>Contraloría Municipal de Obispos</h3>
+                    <p>Estado Barinas, Venezuela</p>
+                    <p>RIF: G-20007187-7</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna 2: Enlaces Rápidos -->
+        <div class="footer-column">
+            <h4>Enlaces Rápidos</h4>
+            <ul class="footer-links">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="{% url 'institucion' %}">Institución</a></li>
+                <li><a href="#">Informes de Gestión</a></li>
+                <li><a href="#">Noticias</a></li>
+                <li><a href="#">Transparencia</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+
+        <!-- Columna 3: Contacto -->
+        <div class="footer-column">
+            <h4>Contacto</h4>
+            <ul class="footer-contact">
+                <li><i class="fas fa-map-marker-alt icon"></i> Calle Principal, Centro, Obispos</li>
+                <li><i class="fas fa-envelope icon"></i> info@contraloriaobispos.gob.ve</li>
+            </ul>
+        </div>
+
+        <!-- Columna 4: Redes Sociales -->
+        <div class="footer-column">
+            <h4>Síguenos</h4>
+            <div class="social-icons">
+                <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+            <div class="footer-bottom-text">
+                <p>RIF: G-20007187-7</p>
+                <p>República Bolivariana de Venezuela</p>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

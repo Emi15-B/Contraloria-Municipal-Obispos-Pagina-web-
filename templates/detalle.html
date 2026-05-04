@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="detalle-banner">
+    <div class="detalle-banner__inner">
+        <a href="{% url 'noticias:noticias' %}" class="detalle-banner__back">← Volver a noticias</a>
+
+        <div class="detalle-banner__meta">
+            <span class="detalle-date">{{ noticia.fecha_publicacion|date:'d \d\e F Y' }}</span>
+            <span class="detalle-category">{{ noticia.categoria|default:'Noticia' }}</span>
+        </div>
+
+        <h1 class="detalle-banner__title">{{ noticia.titulo }}</h1>
+    </div>
+</section>
+
+<section class="detalle-page">
+    <div class="detalle-page__wrapper">
+        <div class="detalle-image-card">
+            <img src="{% if noticia.imagen %}{{ noticia.imagen.url }}{% else %}{% static 'img/noticia1.png' %}{% endif %}"
+                 alt="{{ noticia.titulo }}"
+                 class="detalle-image">
+        </div>
+
+        <article class="detalle-body">
+            <div class="detalle-body__meta detalle-body__meta--secondary">
+                <span class="detalle-date">{{ noticia.fecha_publicacion|date:'d \d\e F Y' }}</span>
+                <span class="detalle-category">{{ noticia.categoria|default:'Noticia' }}</span>
+            </div>
+
+            <h2 class="detalle-subtitle">{{ noticia.titulo }}</h2>
+
+            <div class="detalle-texto">
+                {{ noticia.contenido|linebreaks }}
+            </div>
+        </article>
+    </div>
+</section>
+
+{% endblock %}

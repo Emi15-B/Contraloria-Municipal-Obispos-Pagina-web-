@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="hero">
+    <h1>Contraloría Municipal de Obispos</h1>
+
+    <p>
+        Fomentando la transparencia y el control fiscal para nuestro municipio.
+    </p>
+
+    <a href="{% url 'institucion' %}" class="hero-button">Conócenos</a>
+</div>
+
+<!-- Sección Publicaciones Recientes -->
+<section class="publicaciones-section">
+    <div class="publicaciones-container">
+        <!-- Encabezado de la sección -->
+        <div class="publicaciones-header">
+            <span class="publicaciones-label">Actualidad Institucional</span>
+            <h2 class="publicaciones-title">Publicaciones recientes</h2>
+            <p class="publicaciones-subtitle">
+                Conozca las ultimas noticias, comunicados e informes oficiales de la Contraloria Municipal de Obispos. Mantengase informado sobre las novedades intitucionales del municipio. 
+        </div>
+
+        <!-- Grid de tarjetas de publicaciones -->
+        <div class="publicaciones-grid">
+            {% if publicaciones %}
+                {% for publicacion in publicaciones %}
+                    <article class="publicacion-card">
+                        <img src="{% if publicacion.imagen %}{{ publicacion.imagen.url }}{% else %}{% static 'img/noticia1.png' %}{% endif %}" alt="{{ publicacion.titulo }}" class="publicacion-image">
+                        <div class="publicacion-content">
+                            <div class="publicacion-meta">
+                                <span class="publicacion-date"><i class="fa-solid fa-calendar-days" style="color: #004b87; margin-right: 5px;"></i> {{ publicacion.fecha|date:'d M Y' }}</span>
+                                <span class="publicacion-category">Noticia</span>
+                            </div>
+                            <h3 class="publicacion-title">{{ publicacion.titulo }}</h3>
+                            <p class="publicacion-description">
+                                {{ publicacion.contenido|truncatechars:140 }}
+                            </p>
+                            <a href="{% url 'noticias:detalle_noticia' publicacion.id %}" class="publicacion-link">Leer más</a>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <article class="publicacion-card">
+                    <div class="publicacion-content">
+                        <h3 class="publicacion-title">No hay publicaciones disponibles</h3>
+                        <p class="publicacion-description">Pronto se publicarán novedades e informes institucionales.</p>
+                    </div>
+                </article>
+            {% endif %}
+        </div>
+
+        <!-- Botón Ver más noticias -->
+        <a href="{% url 'noticias:noticias' %}" class="ver-mas-btn">Ver más noticias</a>
+    </div>
+</section>
+
+{% endblock %}

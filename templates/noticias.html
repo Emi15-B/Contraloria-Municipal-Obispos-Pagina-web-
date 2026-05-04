@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Hero de Noticias con el mismo estilo institucional -->
+<section class="noticias-hero">
+    <div class="noticias-hero__content">
+        <h1>Actualidad Institucional</h1>
+        <p>Descubra las últimas noticias y comunicaciones oficiales de la Contraloría Municipal de Obispos.</p>
+    </div>
+</section>
+
+<!-- Sección de noticias: cuadrícula de publicaciones -->
+<section class="noticias-section">
+    <div class="noticias-container">
+        <header class="noticias-header">
+            <h2>Publicaciones recientes</h2>
+            <p class="noticias-subtitle">Siga nuestras noticias y comunicados oficiales para conocer las novedades institucionales del municipio.</p>
+        </header>
+
+        <div class="noticias-grid">
+            {% if noticias %}
+                {% for noticia in noticias %}
+                    <article class="noticia-card">
+                        <img src="{% if noticia.imagen %}{{ noticia.imagen.url }}{% else %}{% static 'img/noticia1.png' %}{% endif %}" alt="{{ noticia.titulo }}" class="noticia-image">
+                        <div class="noticia-content">
+                            <div class="noticia-meta">
+                                <span>{{ noticia.fecha|date:'d M Y' }}</span>
+                                <span class="noticia-category">Actualidad</span>
+                            </div>
+                            <h3 class="noticia-title">{{ noticia.titulo }}</h3>
+                            <p class="noticia-description">{{ noticia.contenido|truncatechars:140 }}</p>
+                            <a href="{% url 'noticias:detalle_noticia' noticia.id %}" class="noticia-link">Leer más</a>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <article class="noticia-card">
+                    <div class="noticia-content">
+                        <h3 class="noticia-title">No hay noticias publicadas</h3>
+                        <p class="noticia-description">Estamos preparando nuevas actualizaciones. ¡Vuelve pronto para enterarte de lo último en la gestión municipal!.</p>
+                    </div>
+                </article>
+            {% endif %}
+        </div>
+
+        {% if total_noticias > 9 %}
+        <div class="noticias-actions">
+            <a href="#" class="ver-mas-btn">Ver más</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}
