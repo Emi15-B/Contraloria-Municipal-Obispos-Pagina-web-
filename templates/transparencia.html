@@ -2,16 +2,76 @@
 {% load static %}
 {% block content %}
 
-<section class="transparencia-hero">
+<section class="transparencia-hero banner-shimmer">
     <div class="transparencia-hero__content">
-        <h1>Transparencia</h1>
-        <p>Acceso público a las bases legales, normativas y manuales que rigen la Contraloría Municipal de Obispos.</p>
+        <h1>{{ page_title }}</h1>
+        <p>{{ page_subtitle }}</p>
     </div>
 </section>
 
-<section class="transparencia-intro">
-    <div class="transparencia-intro__wrapper">
-        <p>Encuentra aquí los documentos y manuales que garantizan el acceso público a la información institucional y al marco normativo vigente.</p>
+<section class="transparencia-panel">
+    <div class="principios-section">
+        <h3>Principios institucionales</h3>
+        <div class="principios-grid">
+            {% for principio in principios %}
+            <article class="principio-card">
+                <span class="principio-icon" aria-hidden="true"><i class="fas {{ principio.icon }}"></i></span>
+                <h4>{{ principio.title }}</h4>
+                <p>{{ principio.description }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="documentos-section">
+        <div class="documentos-header">
+            <h3>Documentos organizados por categoría</h3>
+            <p>Consulta y descarga los documentos oficiales para la Contraloría Municipal de Obispos.</p>
+        </div>
+
+        {% for category in categories %}
+        <section class="transparencia-category" data-category="{{ category.slug }}">
+            <div class="transparencia-category-header">
+                <div>
+                    <span class="eyebrow">{{ category.nombre }}</span>
+                    <p>{{ category.descripcion }}</p>
+                </div>
+            </div>
+
+            <div class="transparencia-cards-grid">
+                {% if category.documentos.all %}
+                    {% for doc in category.documentos.all %}
+                    <article class="transparencia-card" data-title="{{ doc.titulo|lower }}">
+                        <div class="transparencia-card__top">
+                            <span class="card-icon" aria-hidden="true"><i class="fas fa-file-pdf"></i></span>
+                            <div>
+                                <h4>{{ doc.titulo }}</h4>
+                                <p>{{ doc.descripcion }}</p>
+                            </div>
+                        </div>
+
+                        <div class="transparencia-card__footer">
+                            <div class="transparencia-card__meta">
+                                <span><i class="fas fa-file-alt" aria-hidden="true"></i> {{ doc.size }}</span>
+                            </div>
+                            <div class="transparencia-card__actions">
+                                <a class="btn btn-secondary" href="{{ doc.archivo.url }}" target="_blank" rel="noreferrer noopener">Ver</a>
+                                <a class="btn btn-primary" href="{{ doc.archivo.url }}" download="{{ doc.archivo.name }}" aria-label="Descargar {{ doc.titulo }}">Descargar</a>
+                            </div>
+                        </div>
+                    </article>
+                    {% endfor %}
+                {% else %}
+                    <div class="category-empty category-empty--visible">
+                        <p>No hay documentos disponibles en esta categoría.</p>
+                    </div>
+                {% endif %}
+                <div class="category-empty" hidden>
+                    <p>No se encontraron documentos en esta categoría.</p>
+                </div>
+            </div>
+        </section>
+        {% endfor %}
     </div>
 </section>
 

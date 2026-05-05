@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120">
+  <rect width="300" height="120" rx="24" ry="24" fill="#003366" />
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="28" fill="#ffffff" font-weight="700">MINISTERIO</text>
+  <text x="50%" y="75%" dominant-baseline="middle" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="16" fill="#ffffff">Público</text>
+</svg>

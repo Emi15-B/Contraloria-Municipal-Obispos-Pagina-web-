@@ -91,5 +91,62 @@
         </div>
     </div>
 </footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const carousel = document.querySelector('.enlaces-carousel');
+        const track = carousel ? carousel.querySelector('.enlaces-track') : null;
+
+        if (track) {
+            const baseDuration = 30;
+            let currentDuration = baseDuration;
+            let resetTimeout = null;
+
+            const setAnimationDuration = (value) => {
+                track.style.animationDuration = `${value}s`;
+            };
+
+            const setDirection = (direction) => {
+                if (direction === 'reverse') {
+                    track.classList.add('carousel-reverse');
+                } else {
+                    track.classList.remove('carousel-reverse');
+                }
+            };
+
+            setAnimationDuration(currentDuration);
+            setDirection('normal');
+
+            carousel.querySelectorAll('.carousel-arrow.arrow-left').forEach((button) => {
+                button.addEventListener('click', () => setDirection('reverse'));
+            });
+
+            carousel.querySelectorAll('.carousel-arrow.arrow-right').forEach((button) => {
+                button.addEventListener('click', () => setDirection('normal'));
+            });
+        }
+
+        const revealSelector = "main > section:not([class*='hero']):not(.detalle-banner), main > div:not([class*='hero']), main > article:not([class*='hero'])";
+        const revealElements = Array.from(document.querySelectorAll('.reveal-on-scroll')).concat(Array.from(document.querySelectorAll(revealSelector)));
+
+        if (revealElements.length) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('reveal-visible');
+                    obs.unobserve(entry.target);
+                });
+            }, {
+                threshold: 0.2,
+            });
+
+            revealElements.forEach((element) => {
+                if (!element.classList.contains('reveal-on-scroll')) {
+                    element.classList.add('reveal-on-scroll');
+                }
+                observer.observe(element);
+            });
+        }
+    });
+</script>
 </body>
 </html>

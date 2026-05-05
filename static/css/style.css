@@ -24,6 +24,25 @@ body {
     color: var(--text-dark);
 }
 
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+}
+
+.reveal-on-scroll.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-on-scroll {
+        transition: none;
+        transform: none;
+    }
+}
+
 a {
     color: inherit;
 }
@@ -93,10 +112,9 @@ main {
 }
 
 .hero {
-    background: linear-gradient(rgba(0,75,135,0.85), rgba(0,55,102,0.85)),
-        url("../img/fondo.png");
-    background-size: 100% auto;
-    background-position: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(rgba(0,75,135,0.85), rgba(0,55,102,0.85));
     color: var(--white);
     text-align: center;
     padding: 120px 24px;
@@ -104,11 +122,85 @@ main {
     margin-left: calc(-50vw + 50%);
 }
 
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("../img/fondo_institucion.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: hero-cinematic 20s ease-in-out infinite;
+    z-index: -1;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    animation: hero-pulse 2s ease-out infinite;
+    z-index: 0;
+}
+
+@keyframes hero-cinematic {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.05) rotate(1deg);
+    }
+}
+
+@keyframes hero-pulse {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 0.15;
+    }
+    100% {
+        width: 300vw;
+        height: 300vw;
+        opacity: 0;
+    }
+}
+
+@keyframes hero-title-appear {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes hero-button-stamp {
+    0% {
+        transform: scale(0) rotate(180deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
 .hero h1 {
     margin: 0;
     font-family: 'Montserrat', sans-serif;
     font-size: clamp(2.5rem, 4.5vw, 4.2rem);
     line-height: 1.05;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+    animation: hero-title-appear 1.5s ease-out forwards;
+    opacity: 0;
 }
 
 .hero p {
@@ -133,6 +225,8 @@ main {
     text-decoration: none;
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: hero-button-stamp 1s ease-out 2s forwards;
+    opacity: 0;
 }
 
 .hero .hero-button:hover {
@@ -142,8 +236,10 @@ main {
 
 /* Página Noticias */
 .noticias-hero {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(rgba(0,75,135,0.85), rgba(0,55,102,0.85)),
-        url("../img/fondo.png");
+        url("../img/fondo_institucion.png");
     background-size: 100% auto;
     background-position: center;
     background-repeat: no-repeat;
@@ -152,6 +248,72 @@ main {
     padding: 120px 24px;
     width: 100vw;
     margin-left: calc(-50vw + 50%);
+}
+
+.news-ticker-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.news-ticker {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    padding: 0.75rem 0;
+}
+
+.news-ticker--top {
+    top: 0;
+}
+
+.news-ticker--bottom {
+    bottom: 0;
+}
+
+.banner-marquee {
+    display: flex;
+    gap: 3rem;
+    width: max-content;
+    animation: banner-marquee 28s linear infinite;
+    white-space: nowrap;
+}
+
+.banner-marquee span {
+    flex-shrink: 0;
+}
+
+.banner-marquee--reverse {
+    animation-direction: reverse;
+}
+
+.news-ticker span {
+    color: rgba(255,255,255,0.25);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+.news-ticker--bottom span {
+    color: rgba(255,255,255,0.15);
+}
+
+@keyframes banner-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-marquee {
+        animation: none;
+    }
 }
 
 .noticias-hero__content {
@@ -181,15 +343,64 @@ main {
     background-position: center;
     background-repeat: no-repeat;
     color: var(--white);
-    text-align: left;
+    text-align: center;
     padding: 120px 24px;
     width: 100vw;
     margin-left: calc(-50vw + 50%);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-shimmer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1px);
+    background-size: 18px 18px;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.banner-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.22) 48%, rgba(255,255,255,0) 100%);
+    transform: translateX(-120%);
+    animation: banner-shimmer 2.8s linear infinite;
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+.banner-shimmer-no-dots {
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-shimmer-no-dots::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.22) 48%, rgba(255,255,255,0) 100%);
+    transform: translateX(-120%);
+    animation: banner-shimmer 2.8s linear infinite;
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+@keyframes banner-shimmer {
+    from {
+        transform: translateX(-120%);
+    }
+    to {
+        transform: translateX(120%);
+    }
 }
 
 .transparencia-hero__content {
     max-width: 840px;
     margin: 0 auto;
+    text-align: center;
 }
 
 .transparencia-hero h1 {
@@ -201,10 +412,11 @@ main {
 
 .transparencia-hero p {
     max-width: 720px;
-    margin: 20px 0 0;
+    margin: 20px auto 0;
     font-size: 1.1rem;
     line-height: 1.8;
     opacity: 0.95;
+    text-align: center;
 }
 
 .transparencia-intro {
@@ -220,6 +432,354 @@ main {
     font-family: 'Open Sans', sans-serif;
     font-size: 1rem;
     line-height: 1.7;
+    text-align: center;
+}
+
+.transparencia-panel {
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    margin-top: 0;
+}
+
+.transparencia-panel__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-end;
+    margin-bottom: 24px;
+}
+
+.transparencia-panel__heading {
+    max-width: 720px;
+}
+
+.transparencia-panel__heading h2 {
+    margin: 12px 0 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
+    line-height: 1.05;
+}
+
+.transparencia-panel__subtitle {
+    margin: 0;
+    color: #5A6A7A;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.transparencia-search {
+    width: 100%;
+    max-width: 420px;
+}
+
+.search-field {
+    position: relative;
+}
+
+.search-field i {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: #5A6A7A;
+}
+
+.search-field input {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 18px 14px 44px;
+    border-radius: 1rem;
+    border: 1px solid rgba(0, 75, 135, 0.16);
+    background: #ffffff;
+    color: #001F3D;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-field input:focus-visible {
+    outline: none;
+    border-color: var(--blue-primary);
+    box-shadow: 0 0 0 4px rgba(0, 112, 201, 0.12);
+}
+
+.principios-section {
+    margin: 40px 0 40px;
+}
+
+.principios-section h3 {
+    margin: 0 0 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.9rem, 3vw, 2.4rem);
+    color: #001F3D;
+}
+
+.principios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.principio-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 1rem;
+    border: 1px solid rgba(0, 75, 135, 0.08);
+    box-shadow: 0 18px 40px rgba(0, 75, 135, 0.08);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease;
+}
+
+.principio-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue-primary);
+}
+
+.principio-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: rgba(0, 112, 201, 0.12);
+    color: var(--blue-primary);
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+}
+
+.principio-card h4 {
+    margin: 0 0 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    color: #001F3D;
+}
+
+.principio-card p {
+    margin: 0;
+    color: #5A6A7A;
+    line-height: 1.75;
+}
+
+.documentos-section {
+    margin-top: 20px;
+}
+
+.documentos-header h3 {
+    margin: 0 0 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.9rem, 3vw, 2.4rem);
+    color: #001F3D;
+}
+
+.documentos-header p {
+    margin: 0;
+    max-width: 760px;
+    color: #5A6A7A;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.transparencia-category {
+    margin-top: 40px;
+}
+
+.transparencia-category-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.transparencia-category-header .eyebrow {
+    display: block;
+    color: var(--blue-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.transparencia-category-header p {
+    margin: 0;
+    color: #5A6A7A;
+    line-height: 1.8;
+    max-width: 760px;
+}
+
+.transparencia-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.transparencia-card {
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 1rem;
+    border: 1px solid rgba(0, 75, 135, 0.08);
+    box-shadow: 0 18px 40px rgba(0, 75, 135, 0.06);
+    display: grid;
+    gap: 18px;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.transparencia-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue-primary);
+    box-shadow: 0 32px 60px rgba(0, 75, 135, 0.1);
+}
+
+.transparencia-card__top {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(0, 112, 201, 0.12);
+    color: var(--blue-primary);
+    font-size: 1.3rem;
+}
+
+.transparencia-card h4 {
+    margin: 0 0 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: #001F3D;
+}
+
+.transparencia-card p {
+    margin: 0;
+    color: #5A6A7A;
+    line-height: 1.75;
+}
+
+.transparencia-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.transparencia-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: #5A6A7A;
+    font-size: 0.95rem;
+}
+
+.transparencia-card__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.transparencia-card__meta i {
+    color: #0070C9;
+}
+
+.transparencia-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--blue-primary);
+    color: #ffffff;
+    border: 1px solid transparent;
+    box-shadow: 0 12px 30px rgba(0, 75, 135, 0.18);
+}
+
+.btn-primary:hover {
+    background: var(--blue-dark);
+}
+
+.btn-secondary {
+    background: #ffffff;
+    color: var(--blue-primary);
+    border: 1px solid rgba(0, 75, 135, 0.18);
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 75, 135, 0.08);
+}
+
+.category-empty {
+    grid-column: 1 / -1;
+    padding: 24px;
+    border-radius: 1rem;
+    border: 1px dashed rgba(0, 75, 135, 0.22);
+    background: rgba(0, 75, 135, 0.04);
+    color: #5A6A7A;
+}
+
+.category-empty p {
+    margin: 0;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (min-width: 720px) {
+    .transparencia-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .transparencia-cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .transparencia-panel__toolbar {
+        align-items: center;
+    }
+}
+
+:focus-visible {
+    outline: 3px solid rgba(0, 112, 201, 0.35);
+    outline-offset: 3px;
 }
 
 .noticias-section {
@@ -675,6 +1235,7 @@ main {
     width: 100%;
     height: 200px;
     object-fit: cover;
+  
     display: block;
 }
 
@@ -771,6 +1332,173 @@ main {
     transform: translateY(-2px);
 }
 
+.enlaces-interes-section {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(0, 75, 135, 0.12);
+}
+
+.enlaces-interes-header {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 32px;
+}
+
+.enlaces-label {
+    display: inline-block;
+    background-color: var(--blue-primary);
+    color: var(--white);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+}
+
+.enlaces-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.1rem;
+    color: var(--text-dark);
+    margin: 0 0 14px;
+}
+
+.enlaces-subtitle {
+    color: #5A6A7A;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 0 auto;
+    max-width: 720px;
+}
+
+.enlaces-carousel {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 12px;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.enlaces-carousel:active {
+    cursor: grabbing;
+}
+
+.carousel-arrow {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 75, 135, 0.9);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-arrow:hover {
+    background-color: var(--blue-dark);
+    transform: scale(1.05);
+}
+
+.arrow-left {
+    left: 16px;
+}
+
+.arrow-right {
+    right: 16px;
+}
+
+.top-left {
+    top: 16px;
+}
+
+.top-right {
+    top: 16px;
+}
+
+.bottom-left {
+    bottom: 16px;
+}
+
+.bottom-right {
+    bottom: 16px;
+}
+
+.enlaces-track {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    animation: scroll-right 30s linear infinite;
+    transform: translateX(-50%);
+}
+
+.enlaces-track.carousel-reverse {
+    animation-direction: reverse;
+}
+
+.enlaces-carousel::-webkit-scrollbar {
+    height: 10px;
+}
+
+.enlaces-carousel::-webkit-scrollbar-thumb {
+    background: rgba(0, 75, 135, 0.3);
+    border-radius: 999px;
+}
+
+.enlace-card {
+    flex: 0 0 320px;
+    min-width: 320px;
+    background-color: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    display: grid;
+    gap: 18px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.enlace-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+}
+
+.enlace-logo {
+    width: 100%;
+    max-height: 100px;
+    object-fit: contain;
+    display: block;
+}
+
+.enlace-text h3 {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.25rem;
+    color: var(--blue-primary);
+}
+
+.enlace-text p {
+    margin: 0;
+    color: #5A6A7A;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+@keyframes scroll-right {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
 @media (max-width: 1024px) {
     .publicaciones-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -796,7 +1524,7 @@ main {
 /* Página Institución */
 .institution-hero {
     background: linear-gradient(rgba(0,75,135,0.85), rgba(0,55,102,0.85)),
-        url("../img/fondo.png");
+        url("../img/fondo_institucion.png");
     background-size: 100% auto;
     background-position: center;
     background-repeat: no-repeat;
@@ -837,7 +1565,7 @@ main {
     margin: 0 auto;
     padding: 0 24px;
     display: grid;
-    grid-template-columns: 2.2fr 1fr;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
     gap: 32px;
     align-items: start;
 }
@@ -872,12 +1600,13 @@ main {
 
 .institution-sidebar {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     margin-top: 120px;
 }
 
 .institution-card {
     width: 100%;
+    min-height: 560px;
     background-color: #e1e8f2;
     border-radius: 26px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
@@ -887,23 +1616,11 @@ main {
     gap: 18px;
 }
 
-.institution-card__badge {
-    width: 108px;
-    height: 108px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.9);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
-    box-shadow: inset 0 0 0 1px rgba(0, 75, 135, 0.12);
-}
-
-.institution-card__badge span {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--blue-primary);
+.institution-card__image {
+    width: 100%;
+    border-radius: 1.25rem;
+    object-fit: cover;
+    box-shadow: 0 16px 40px rgba(0, 75, 135, 0.12);
 }
 
 .institution-card__title {
@@ -1378,3 +2095,22 @@ main {
         justify-content: center;
     }
 }
+
+/* Relieve en títulos de banners */
+.institution-hero h1 {
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+}
+
+.gestion-hero h1 {
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+}
+
+.noticias-hero h1 {
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+}
+
+.transparencia-hero h1 {
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+}
+
+
