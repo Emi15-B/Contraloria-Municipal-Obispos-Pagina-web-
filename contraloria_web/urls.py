@@ -19,7 +19,7 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from noticias.views import home
-from institucional.views import institucion
+from institucional.views import institucion, contacto
 from informes.views import gestion, download_informe
 from transparencia.views import transparencia
 
@@ -27,6 +27,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', home, name='home'),
     path('institucion/', institucion, name='institucion'),
+    path('contacto/', contacto, name='contacto'),
     path('gestion/', gestion, name='gestion'),
     path('transparencia/', transparencia, name='transparencia'),
     path('noticias/', include('noticias.urls')),

@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="contacto-page">
+    <h2 class="page-title">Contacto</h2>
+
+    <div class="contacto-grid">
+        <article class="contacto-form-card reveal-on-scroll">
+            <h3>Envíenos un mensaje</h3>
+            <p>Complete el formulario con sus datos y nosotros nos pondremos en contacto con usted a la brevedad.</p>
+
+            <form class="contacto-form" action="#" method="post" novalidate>
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-control">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre" required pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$" title="El nombre no puede contener números ni símbolos" autocomplete="name">
+                        <span class="field-error" id="nombre-error"></span>
+                    </div>
+                    <div class="form-control">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" placeholder="nombre@correo.com" required title="Debe contener un correo válido con @ y dominio">
+                        <span class="field-error" id="correo-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-control">
+                    <label for="asunto">Asunto</label>
+                    <input type="text" id="asunto" name="asunto" placeholder="Motivo del mensaje" required minlength="5" maxlength="120" title="El asunto debe tener al menos 5 caracteres">
+                    <span class="field-error" id="asunto-error"></span>
+                </div>
+
+                <div class="form-control">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" placeholder="Escriba su mensaje aquí" required minlength="20" title="El mensaje debe tener al menos 20 caracteres"></textarea>
+                    <span class="field-error" id="mensaje-error"></span>
+                </div>
+
+                <button type="submit" class="contacto-submit">
+                    <i class="fas fa-paper-plane"></i>
+                    Enviar mensaje
+                </button>
+            </form>
+        </article>
+
+        <aside class="contacto-info-column reveal-on-scroll">
+            <div class="contacto-card">
+                <h4>Información de Contacto</h4>
+                <ul class="contacto-contact-list">
+                    <li><i class="fas fa-map-marker-alt"></i> Carrera Páez, entre calle Piar y Ricaurte, sede Casa de la Cultura, piso N° 01. Parroquia Obispos del Estado Barinas.</li>
+                    <li><i class="fas fa-envelope"></i> contraloriaobispos12@gmail.com</li>                </ul>
+            </div>
+
+            <div class="contacto-card schedule-card">
+                <h4>Horario de Atención</h4>
+                <p>Lunes a Viernes</p>
+                <p>8:00 AM - 4:00 PM</p>
+            </div>
+
+            <div class="contacto-card social-card">
+                <h4>Redes Sociales</h4>
+                <p>Siga nuestras cuentas oficiales para noticias, avisos e información institucional.</p>
+                <div class="social-grid">
+                    <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.querySelector('.contacto-form');
+        const fields = [
+            {
+                input: document.getElementById('nombre'),
+                errorId: 'nombre-error',
+                invalidMessage: function (target) {
+                    if (target.validity.valueMissing) return 'Ingrese su nombre completo.';
+                    if (target.validity.patternMismatch) return 'El nombre no puede contener números ni símbolos.';
+                    return 'Nombre inválido.';
+                }
+            },
+            {
+                input: document.getElementById('correo'),
+                errorId: 'correo-error',
+                invalidMessage: function (target) {
+                    if (target.validity.valueMissing) return 'Ingrese su correo electrónico.';
+                    if (target.validity.typeMismatch) return 'Debe contener @ y un dominio válido.';
+                    return 'Correo electrónico inválido.';
+                }
+            },
+            {
+                input: document.getElementById('asunto'),
+                errorId: 'asunto-error',
+                invalidMessage: function (target) {
+                    if (target.validity.valueMissing) return 'Ingrese un asunto para su mensaje.';
+                    if (target.validity.tooShort) return 'El asunto debe tener al menos 5 caracteres.';
+                    return 'Asunto inválido.';
+                }
+            },
+            {
+                input: document.getElementById('mensaje'),
+                errorId: 'mensaje-error',
+                invalidMessage: function (target) {
+                    if (target.validity.valueMissing) return 'Ingrese su mensaje.';
+                    if (target.validity.tooShort) return 'El mensaje debe tener al menos 20 caracteres.';
+                    return 'Mensaje inválido.';
+                }
+            }
+        ];
+
+        function clearErrors() {
+            fields.forEach(field => {
+                const errorElement = document.getElementById(field.errorId);
+                if (errorElement) {
+                    errorElement.textContent = '';
+                }
+                field.input.classList.remove('input-invalid');
+            });
+        }
+
+        form.addEventListener('submit', function (event) {
+            clearErrors();
+            let valid = true;
+
+            fields.forEach(field => {
+                if (!field.input.checkValidity()) {
+                    valid = false;
+                    const errorElement = document.getElementById(field.errorId);
+                    errorElement.textContent = field.invalidMessage(field.input);
+                    field.input.classList.add('input-invalid');
+                }
+            });
+
+            if (!valid) {
+                event.preventDefault();
+            }
+        });
+
+        function validateField(field) {
+            const errorElement = document.getElementById(field.errorId);
+            if (field.input.checkValidity()) {
+                errorElement.textContent = '';
+                field.input.classList.remove('input-invalid');
+                return true;
+            }
+
+            let message = '';
+            if (field.input.validity.valueMissing) {
+                message = 'Este campo es obligatorio.';
+            } else {
+                message = field.invalidMessage(field.input);
+            }
+
+            errorElement.textContent = message;
+            field.input.classList.add('input-invalid');
+            return false;
+        }
+
+        fields.forEach(field => {
+            field.input.addEventListener('input', function () {
+                if (field.input.value.trim().length === 0) {
+                    const errorElement = document.getElementById(field.errorId);
+                    errorElement.textContent = '';
+                    field.input.classList.remove('input-invalid');
+                    return;
+                }
+
+                validateField(field);
+            });
+
+            field.input.addEventListener('blur', function () {
+                validateField(field);
+            });
+        });
+    });
+</script>
+{% endblock %}
